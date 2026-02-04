@@ -1,267 +1,710 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tarot Pick 3</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background: #0b0b0b;
-            color: #e0e0e0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        .tarot-slot {
-            background: #1a1a1a;
-            border: 1px solid #333;
-            border-radius: 12px;
-            padding: 15px;
-            min-height: 250px;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .tarot-slot img {
-            width: 100%;
-            /* Mengatur rasio 9:16 agar tidak gepeng */
-            aspect-ratio: 9 / 16; 
-            object-fit: cover;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            margin-bottom: 10px;
-            background: #222; /* Placeholder warna sebelum gambar dimuat */
-        }
-        .deck-container {
-            background: #111;
-            padding: 20px;
-            border-radius: 15px;
-            border: 1px solid #222;
-        }
-        .btn-card {
-            font-weight: bold;
-            transition: transform 0.2s;
-        }
-        .btn-card:hover:not(:disabled) {
-            transform: translateY(-3px);
-        }
-        @media (max-width: 768px) {
-            #slots { flex-direction: column; }
-            .tarot-slot { margin-bottom: 15px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarot Pick 3</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body{
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color:#e0e0e0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  background: rgba(20, 20, 30, 0.7);
+  border-radius: 20px;
+  padding: 30px 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h3 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+}
+
+.tarot-slot{
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+  border-radius: 15px;
+  padding: 15px;
+  border: 2px solid rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.tarot-slot:hover {
+  transform: translateY(-5px);
+  border-color: rgba(102, 126, 234, 0.6);
+  box-shadow: 0 12px 40px rgba(102, 126, 234, 0.4);
+}
+
+.tarot-slot img{
+  width:100%;
+  height:auto;
+  border-radius:12px;
+  aspect-ratio:9/16;
+  object-fit:cover;
+  transition: transform 0.3s ease;
+}
+
+.tarot-slot img:hover {
+  transform: scale(1.02);
+}
+
+.tarot-slot h6 {
+  margin-top: 12px;
+  color: #667eea;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.tarot-slot p {
+  color: #b8b8d0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+#slots {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.category-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.category-btn {
+  padding: 10px 25px;
+  border: 2px solid rgba(102, 126, 234, 0.5);
+  background: transparent;
+  color: #b8b8d0;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: capitalize;
+}
+
+.category-btn:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.category-btn.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.form-check-input:checked {
+  background-color: #667eea;
+  border-color: #667eea;
+}
+
+.form-check-input {
+  cursor: pointer;
+}
+
+.form-check-label {
+  cursor: pointer;
+  color: #b8b8d0;
+}
+
+#deck button {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+  border: 1px solid rgba(102, 126, 234, 0.5);
+  color: #fff;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+#deck button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+#deck button:disabled {
+  background: #444;
+  border-color: #555;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+#deck button.btn-dark {
+  background: #444;
+  border-color: #555;
+}
+
+.opacity-50 {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.controls-section {
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  margin-bottom: 25px;
+}
+
+@media (max-width:768px){
+  #slots{
+    flex-direction: column;
+  }
+  h3 {
+    font-size: 1.8rem;
+  }
+  .category-buttons {
+    gap: 8px;
+  }
+  .category-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+</style>
 </head>
 <body>
 <div class="container py-4">
-    <h2 class="text-center mb-4 text-warning">Tarot Pick 3</h2>
+  <h3 class="text-center mb-4">🔮 Tarot Pick 3 🔮</h3>
 
-    <div class="mb-4 text-center">
-        <div class="btn-group" role="group">
-            <input type="radio" class="btn-check" name="cat" id="cat1" checked>
-            <label class="btn btn-outline-warning" for="cat1">Harian</label>
-            
-            <input type="radio" class="btn-check" name="cat" id="cat2">
-            <label class="btn btn-outline-warning" for="cat2">Percintaan</label>
-            
-            <input type="radio" class="btn-check" name="cat" id="cat3">
-            <label class="btn btn-outline-warning" for="cat3">Karir</label>
-            
-            <input type="radio" class="btn-check" name="cat" id="cat4">
-            <label class="btn btn-outline-warning" for="cat4">Keuangan</label>
-        </div>
+  <div class="controls-section">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="toggleDesc" checked>
+        <label class="form-check-label">Tampilkan deskripsi</label>
+      </div>
     </div>
+  </div>
 
-    <div class="d-flex gap-3 mb-5" id="slots"></div>
+  <div class="category-buttons">
+    <button class="category-btn active" data-category="harian">Harian</button>
+    <button class="category-btn" data-category="cinta">Percintaan</button>
+    <button class="category-btn" data-category="karir">Karir</button>
+    <button class="category-btn" data-category="keuangan">Keuangan</button>
+  </div>
 
-    <div class="deck-container">
-        <h5 class="text-center mb-3 text-secondary">Pilih 3 Angka Keberuntungan Anda</h5>
-        <div class="row g-2" id="deck"></div>
-        <div class="text-center mt-4">
-            <button class="btn btn-danger btn-sm" onclick="location.reload()">Reset Permainan</button>
-        </div>
-    </div>
+  <div class="d-flex gap-3 mb-4" id="slots"></div>
+  <div class="row" id="deck"></div>
 </div>
 
 <script>
-const MEANINGS = {
+/* =====================
+   DATA MAKNA TAROT
+===================== */
+
+// Makna default / fallback
+const BASE_MEANINGS={
+  arcana:{
+    1:["The Fool","Awal baru, spontanitas, percaya pada proses."],
+    2:["The Magician","Kekuatan niat, kemampuan mewujudkan."],
+    3:["The High Priestess","Intuisi, rahasia, kebijaksanaan batin."],
+    4:["The Empress","Kesuburan, kelimpahan, perawatan."],
+    5:["The Emperor","Struktur, kepemimpinan, stabilitas."],
+    6:["The Hierophant","Tradisi, pembelajaran, nilai."],
+    7:["The Lovers","Pilihan penting, hubungan."],
+    8:["The Chariot","Tekad, kontrol, kemenangan."],
+    9:["Strength","Keberanian, kelembutan, kendali diri."],
+    10:["The Hermit","Refleksi, pencarian makna."],
+    11:["Wheel of Fortune","Perubahan siklus, takdir."],
+    12:["Justice","Keadilan, kebenaran."],
+    13:["The Hanged Man","Sudut pandang baru, jeda."],
+    14:["Death","Transformasi, akhir menuju awal."],
+    15:["Temperance","Keseimbangan, moderasi."],
+    16:["The Devil","Keterikatan, godaan."],
+    17:["The Tower","Perubahan mendadak."],
+    18:["The Star","Harapan, penyembuhan."],
+    19:["The Moon","Ilusi, ketidakpastian."],
+    20:["The Sun","Kejelasan, kebahagiaan."],
+    21:["Judgement","Kebangkitan, evaluasi."],
+    22:["The World","Penyelesaian, pencapaian."]
+  }
+};
+
+// Makna per kategori (isi sesuai kebutuhan)
+const MEANINGS={
+  harian:{
     arcana: {
-        1: ["The Fool", "Awal baru, kepolosan, keberanian mengambil risiko."],
-        2: ["The Magician", "Manifestasi, kekuatan kehendak, keahlian."],
-        3: ["The High Priestess", "Intuisi, misteri, suara hati."],
-        4: ["The Empress", "Kesuburan, alam, kelimpahan, kasih ibu."],
-        5: ["The Emperor", "Struktur, otoritas, perlindungan, logika."],
-        6: ["The Hierophant", "Tradisi, spiritualitas formal, institusi."],
-        7: ["The Lovers", "Pilihan, harmoni, hubungan."],
-        8: ["The Chariot", "Tekad, kemenangan, kendali diri."],
-        9: ["Strength", "Keberanian batin, kesabaran, kelembutan."],
-        10: ["The Hermit", "Introspeksi, mencari jawaban ke dalam diri."],
-        11: ["Wheel of Fortune", "Perubahan nasib, siklus hidup, keberuntungan."],
-        12: ["Justice", "Keadilan, kebenaran."],
-        13: ["The Hanged Man", "Sudut pandang baru, jeda."],
-        14: ["Death", "Transformasi, akhir menuju awal."],
-        15: ["Temperance", "Keseimbangan, moderasi."],
-        16: ["The Devil", "Keterikatan, godaan."],
-        17: ["The Tower", "Perubahan mendadak."],
-        18: ["The Star", "Harapan, penyembuhan."],
-        19: ["The Moon", "Ilusi, ketidakpastian."],
-        20: ["The Sun", "Kejelasan, kebahagiaan."],
-        21: ["Judgement", "Kebangkitan, evaluasi."],
-        22: ["The World", "Penyelesaian, pencapaian."]
-    },
-    wands: {
-        1: ["Ace of Wands", "Inspirasi, potensi baru."],
-        2: ["Two of Wands", "Perencanaan masa depan."],
-        3: ["Three of Wands", "Ekspansi, peluang."],
-        4: ["Four of Wands", "Stabilitas, perayaan."],
-        5: ["Five of Wands", "Konflik, persaingan."],
-        6: ["Six of Wands", "Kemenangan, pengakuan."],
-        7: ["Seven of Wands", "Bertahan, mempertahankan posisi."],
-        8: ["Eight of Wands", "Pergerakan cepat."],
-        9: ["Nine of Wands", "Ketahanan."],
-        10: ["Ten of Wands", "Beban berat."],
-        11: ["Page of Wands", "Eksplorasi, semangat."],
-        12: ["Knight of Wands", "Aksi berani."],
-        13: ["Queen of Wands", "Percaya diri."],
-        14: ["King of Wands", "Kepemimpinan visioner."]
-    },
-    cups: {
-        1: ["Ace of Cups", "Emosi baru."],
-        2: ["Two of Cups", "Hubungan seimbang."],
-        3: ["Three of Cups", "Persahabatan."],
-        4: ["Four of Cups", "Kejenuhan."],
-        5: ["Five of Cups", "Kehilangan."],
-        6: ["Six of Cups", "Nostalgia."],
-        7: ["Seven of Cups", "Pilihan membingungkan."],
-        8: ["Eight of Cups", "Meninggalkan yang lama."],
-        9: ["Nine of Cups", "Kepuasan."],
-        10: ["Ten of Cups", "Kebahagiaan emosional."],
-        11: ["Page of Cups", "Kepekaan."],
-        12: ["Knight of Cups", "Romantis."],
-        13: ["Queen of Cups", "Empati."],
-        14: ["King of Cups", "Kematangan emosi."]
-    },
-    swords: {
-        1: ["Ace of Swords", "Kejelasan."],
-        2: ["Two of Swords", "Kebimbangan."],
-        3: ["Three of Swords", "Patah hati."],
-        4: ["Four of Swords", "Istirahat."],
-        5: ["Five of Swords", "Konflik."],
-        6: ["Six of Swords", "Transisi."],
-        7: ["Seven of Swords", "Tipu daya."],
-        8: ["Eight of Swords", "Terjebak."],
-        9: ["Nine of Swords", "Kecemasan."],
-        10: ["Ten of Swords", "Akhir menyakitkan."],
-        11: ["Page of Swords", "Rasa ingin tahu."],
-        12: ["Knight of Swords", "Tindakan cepat."],
-        13: ["Queen of Swords", "Kejujuran."],
-        14: ["King of Swords", "Otoritas intelektual."]
-    },
-    pentackles: {
-        1: ["Ace of Pentacles", "Kesempatan materi."],
-        2: ["Two of Pentacles", "Menyeimbangkan."],
-        3: ["Three of Pentacles", "Kerja sama."],
-        4: ["Four of Pentacles", "Keterikatan."],
-        5: ["Five of Pentacles", "Kesulitan finansial."],
-        6: ["Six of Pentacles", "Memberi dan menerima."],
-        7: ["Seven of Pentacles", "Kesabaran."],
-        8: ["Eight of Pentacles", "Ketelitian."],
-        9: ["Nine of Pentacles", "Kemandirian."],
-        10: ["Ten of Pentacles", "Stabilitas jangka panjang."],
-        11: ["Page of Pentacles", "Belajar hal baru."],
-        12: ["Knight of Pentacles", "Konsistensi."],
-        13: ["Queen of Pentacles", "Keamanan."],
-        14: ["King of Pentacles", "Kesuksesan materi."]
-    }
+  1: ["The Fool", "Langkah berani, memulai sesuatu tanpa beban, spontanitas."],
+  2: ["The Magician", "Fokus tinggi, semua alat tersedia, produktivitas maksimal."],
+  3: ["The High Priestess", "Percaya firasat, observasi diam-diam, mengikuti intuisi."],
+  4: ["The Empress", "Kenyamanan, kreativitas, memanjakan diri atau merawat orang lain."],
+  5: ["The Emperor", "Disiplin, struktur, memegang kendali atas jadwal."],
+  6: ["The Hierophant", "Mengikuti aturan, belajar hal baru, nasihat dari ahli."],
+  7: ["The Lovers", "Keputusan penting, harmoni dengan orang lain, keselarasan."],
+  8: ["The Chariot", "Tekad kuat, kemajuan pesat, mengatasi rintangan hari ini."],
+  9: ["Strength", "Sabar, kontrol emosi, menghadapi masalah dengan lembut."],
+  10: ["The Hermit", "Waktu untuk menyendiri, refleksi, butuh ketenangan."],
+  11: ["Wheel of Fortune", "Perubahan mendadak, keberuntungan, ritme yang berganti."],
+  12: ["Justice", "Objektivitas, mencari solusi adil, urusan administratif."],
+  13: ["The Hanged Man", "Menunda tindakan, melihat dari sudut pandang berbeda, sabar."],
+  14: ["Death", "Siklus berakhir, melepaskan kebiasaan lama, transformasi."],
+  15: ["Temperance", "Keseimbangan, moderasi, mencampur ide dengan pas."],
+  16: ["The Devil", "Godaan, keterikatan, waspada terhadap kebiasaan buruk."],
+  17: ["The Tower", "Kejutan yang mengagetkan, perubahan rencana mendadak."],
+  18: ["The Star", "Harapan, inspirasi, perasaan tenang dan optimis."],
+  19: ["The Moon", "Ketidakpastian, mood yang naik turun, imajinasi liar."],
+  20: ["The Sun", "Kebahagiaan, kejelasan, segala hal berjalan lancar."],
+  21: ["Judgement", "Evaluasi diri, panggilan hati, memahami konsekuensi."],
+  22: ["The World", "Penyelesaian tugas, rasa puas, mencapai target harian."]
+},
+wands: {
+  1: ["Ace of Wands", "Ide baru yang meledak, semangat memulai proyek."],
+  2: ["Two of Wands", "Membuat rencana matang, memikirkan langkah selanjutnya."],
+  3: ["Three of Wands", "Menunggu hasil, peluang ekspansi, melihat masa depan."],
+  4: ["Four of Wands", "Perayaan kecil, stabilitas rumah tangga, rasa lega."],
+  5: ["Five of Wands", "Kompetisi, debat kecil, gangguan yang merepotkan."],
+  6: ["Six of Wands", "Pengakuan, keberhasilan kecil, merasa dihargai."],
+  7: ["Seven of Wands", "Mempertahankan posisi, menghadapi tekanan tugas."],
+  8: ["Eight of Wands", "Berita cepat, komunikasi intens, segala hal bergerak maju."],
+  9: ["Nine of Wands", "Ketahanan, waspada, sedikit lagi mencapai garis finish."],
+  10: ["Ten of Wands", "Beban berat, kelelahan, terlalu banyak tanggung jawab."],
+  11: ["Page of Wands", "Kabar menarik, eksplorasi, hobi baru."],
+  12: ["Knight of Wands", "Aksi cepat, impulsif, mengejar target dengan berani."],
+  13: ["Queen of Wands", "Kepercayaan diri, karisma, menjadi pusat perhatian."],
+  14: ["King of Wands", "Kepemimpinan, visi jangka panjang, eksekusi ide."]
+},
+cups: {
+  1: ["Ace of Cups", "Awal emosi baru, ketenangan batin, cinta diri."],
+  2: ["Two of Cups", "Koneksi baik dengan orang lain, obrolan menyenangkan."],
+  3: ["Three of Cups", "Hangout dengan teman, kolaborasi, kegembiraan grup."],
+  4: ["Four of Cups", "Rasa bosan, kurang motivasi, mengabaikan peluang."],
+  5: ["Five of Cups", "Fokus pada kegagalan, penyesalan kecil, rasa sedih."],
+  6: ["Six of Cups", "Nostalgia, bertemu kawan lama, kebaikan sederhana."],
+  7: ["Seven of Cups", "Terlalu banyak pilihan, lamunan, kurang fokus."],
+  8: ["Eight of Cups", "Meninggalkan situasi yang tidak lagi memuaskan."],
+  9: ["Nine of Cups", "Kepuasan pribadi, keinginan terkabul, rasa syukur."],
+  10: ["Ten of Cups", "Kebahagiaan keluarga, keharmonisan lingkungan."],
+  11: ["Page of Cups", "Pesan emosional, sensitivitas, kejutan manis."],
+  12: ["Knight of Cups", "Tawaran menarik, mengikuti kata hati, romansa."],
+  13: ["Queen of Cups", "Empati tinggi, mendengarkan orang lain, ketenangan."],
+  14: ["King of Cups", "Kematangan emosi, tetap tenang di tengah badai."]
+},
+swords: {
+  1: ["Ace of Swords", "Kejelasan pikiran, terobosan mental, kebenaran terungkap."],
+  2: ["Two of Swords", "Kebingungan, kebuntuan, menunda keputusan."],
+  3: ["Three of Swords", "Sakit hati kecil, miskomunikasi, kabar kurang enak."],
+  4: ["Four of Swords", "Istirahat mental, butuh tidur, meditasi."],
+  5: ["Five of Swords", "Konflik yang sia-sia, menang jadi arang kalah jadi abu."],
+  6: ["Six of Swords", "Menjauh dari masalah, transisi menuju ketenangan."],
+  7: ["Seven of Swords", "Strategi rahasia, menghindari tanggung jawab, waspada."],
+  8: ["Eight of Swords", "Merasa terjebak oleh pikiran sendiri, membatasi diri."],
+  9: ["Nine of Swords", "Kecemasan, overthinking di malam hari, stres."],
+  10: ["Ten of Swords", "Titik terendah, selesai dengan cara pahit, butuh awal baru."],
+  11: ["Page of Swords", "Rasa ingin tahu, mencari informasi, berpikir kritis."],
+  12: ["Knight of Swords", "Terburu-buru, perdebatan sengit, mengejar kebenaran."],
+  13: ["Queen of Swords", "Berpikir logis, komunikasi jujur namun tajam."],
+  14: ["King of Swords", "Otoritas intelektual, analisis tajam, bertindak adil."]
+},
+pentacles: {
+  1: ["Ace of Pentacles", "Peluang finansial, kesehatan membaik, hasil nyata."],
+  2: ["Two of Pentacles", "Multitasking, mengelola keuangan, keseimbangan kerja."],
+  3: ["Three of Pentacles", "Kerja sama tim, meningkatkan skill, apresiasi kerja."],
+  4: ["Four of Pentacles", "Sikap protektif, berhemat, takut kehilangan kendali."],
+  5: ["Five of Pentacles", "Kekurangan materi, merasa sendirian, kesulitan finansial."],
+  6: ["Six of Pentacles", "Memberi atau menerima bantuan, kemurahan hati."],
+  7: ["Seven of Pentacles", "Menilai progres, menunggu hasil panen/investasi."],
+  8: ["Eight of Pentacles", "Fokus pada detail, rajin bekerja, mengasah bakat."],
+  9: ["Nine of Pentacles", "Kemandirian finansial, menikmati hasil kerja keras."],
+  10: ["Ten of Pentacles", "Warisan, kenyamanan jangka panjang, stabilitas total."],
+  11: ["Page of Pentacles", "Berita soal uang/kerja, rencana praktis, belajar bisnis."],
+  12: ["Knight of Pentacles", "Konsisten, lambat tapi pasti, rutinitas yang membosankan."],
+  13: ["Queen of Pentacles", "Praktis, mengatur rumah tangga/bisnis dengan baik."],
+  14: ["King of Pentacles", "Kesuksesan material, keamanan finansial, kelimpahan."]
+}
+  },
+  cinta:{
+    arcana: {
+  1: ["The Fool", "Cinta baru yang spontan, tanpa ekspektasi, berani mengambil risiko."],
+  2: ["The Magician", "Daya tarik kuat, mampu mewujudkan hubungan yang diinginkan."],
+  3: ["The High Priestess", "Cinta yang tersembunyi, hubungan batin/telepati, intuisi tentang pasangan."],
+  4: ["The Empress", "Cinta yang mengayomi, kesuburan, hubungan yang tumbuh subur."],
+  5: ["The Emperor", "Hubungan yang stabil, protektif, namun mungkin sedikit dominan."],
+  6: ["The Hierophant", "Komitmen tradisional, pernikahan, nilai-nilai yang sejalan."],
+  7: ["The Lovers", "Kecocokan jiwa (soulmate), pilihan penting dalam hubungan, harmoni."],
+  8: ["The Chariot", "Mengatasi konflik bersama, tekad untuk mempertahankan hubungan."],
+  9: ["Strength", "Menjinakkan ego pasangan, kesabaran dalam menghadapi konflik emosi."],
+  10: ["The Hermit", "Butuh waktu sendiri (me-time), refleksi tentang apa yang diinginkan dalam cinta."],
+  11: ["Wheel of Fortune", "Perubahan nasib asmara, pertemuan yang terasa sudah takdir."],
+  12: ["Justice", "Kejujuran, timbal balik dalam cinta, mencari keseimbangan hak/kewajiban."],
+  13: ["The Hanged Man", "Menunggu kejelasan, berkorban demi cinta, melihat dari sudut lain."],
+  14: ["Death", "Akhir dari sebuah fase, transformasi hubungan, melepaskan masa lalu."],
+  15: ["Temperance", "Kompromi, hubungan yang tenang dan damai, saling melengkapi."],
+  16: ["The Devil", "Obsesi, nafsu besar, ketergantungan emosional yang tidak sehat."],
+  17: ["The Tower", "Kebenaran pahit yang terungkap, perpisahan mendadak, guncangan asmara."],
+  18: ["The Star", "Harapan kembali, penyembuhan luka lama, optimisme dalam cinta."],
+  19: ["The Moon", "Ketidakpastian, rahasia yang disimpan, rasa cemburu atau curiga."],
+  20: ["The Sun", "Kebahagiaan luar biasa, kejelasan hubungan, masa depan cerah."],
+  21: ["Judgement", "Kesempatan kedua, evaluasi hubungan, memahami makna cinta."],
+  22: ["The World", "Pencapaian kebahagiaan sejati, hubungan yang mencapai level tertinggi."]
+},
+wands: {
+  1: ["Ace of Wands", "Percikan gairah baru, ketertarikan fisik yang kuat."],
+  2: ["Two of Wands", "Memikirkan masa depan bersama, merencanakan kencan pertama."],
+  3: ["Three of Wands", "Menunggu kepastian dari si dia, siap melangkah lebih jauh."],
+  4: ["Four of Wands", "Pertunangan, merayakan kebersamaan, rasa aman di rumah."],
+  5: ["Five of Wands", "Pertengkaran kecil, persaingan memperebutkan perhatian."],
+  6: ["Six of Wands", "Menaklukkan hati seseorang, hubungan yang didukung lingkungan."],
+  7: ["Seven of Wands", "Memperjuangkan cinta meski banyak rintangan atau tentangan."],
+  8: ["Eight of Wands", "Pesan cinta yang cepat, kemajuan pesat dalam hubungan."],
+  9: ["Nine of Wands", "Sikap defensif karena trauma masa lalu, menjaga jarak."],
+  10: ["Ten of Wands", "Hubungan yang terasa melelahkan atau berat sebelah."],
+  11: ["Page of Wands", "Kabar dari gebetan, ajakan main, energi cinta yang seru."],
+  12: ["Knight of Wands", "Mengejar cinta dengan agresif, hubungan yang penuh petualangan."],
+  13: ["Queen of Wands", "Percaya diri dalam asmara, sosok yang sangat menarik/seksi."],
+  14: ["King of Wands", "Sosok yang hangat, pelindung dalam cinta, pengambil keputusan."]
+},
+cups: {
+  1: ["Ace of Cups", "Jatuh cinta, luapan emosi bahagia, awal hubungan romantis."],
+  2: ["Two of Cups", "Ketertarikan timbal balik, kencan yang sempurna, kemitraan hati."],
+  3: ["Three of Cups", "Kegembiraan dalam cinta, merayakan hubungan dengan orang terdekat."],
+  4: ["Four of Cups", "Apatis dalam cinta, mengabaikan perasaan orang lain, merasa bosan."],
+  5: ["Five of Cups", "Sedih karena putus cinta, fokus pada kehilangan, patah hati."],
+  6: ["Six of Cups", "Kembalinya mantan, cinta lama bersemi kembali, kasih sayang tulus."],
+  7: ["Seven of Cups", "Terlalu banyak pilihan gebetan, fantasi cinta yang tidak realistis."],
+  8: ["Eight of Cups", "Meninggalkan hubungan yang tidak lagi membawa kebahagiaan."],
+  9: ["Nine of Cups", "Kepuasan dalam status (single/couple), cinta yang terpenuhi."],
+  10: ["Ten of Cups", "Kebahagiaan keluarga yang sempurna, hubungan jangka panjang."],
+  11: ["Page of Cups", "Ungkapan perasaan yang manis, pesan romantis yang malu-malu."],
+  12: ["Knight of Cups", "Lamaran, tindakan romantis, pangeran berkuda putih."],
+  13: ["Queen of Cups", "Pasangan yang penyayang, penuh empati, setia."],
+  14: ["King of Cups", "Cinta yang dewasa, mampu mengontrol emosi dalam hubungan."]
+},
+swords: {
+  1: ["Ace of Swords", "Kejelasan status, pembicaraan jujur yang membuka jalan."],
+  2: ["Two of Swords", "Bimbang memilih di antara dua hati, menutup perasaan."],
+  3: ["Three of Swords", "Patah hati, pengkhianatan, rasa sakit yang nyata."],
+  4: ["Four of Swords", "Cooling down, masa tenang setelah konflik, istirahat dari kencan."],
+  5: ["Five of Swords", "Menang argumen tapi melukai perasaan pasangan, egois."],
+  6: ["Six of Swords", "Pindah dari masa lalu yang menyakitkan, menyembuhkan luka."],
+  7: ["Seven of Swords", "Ketidakjujuran, ada yang disembunyikan, risiko selingkuh."],
+  8: ["Eight of Swords", "Merasa terjebak dalam hubungan yang toksik, buntu."],
+  9: ["Nine of Swords", "Kekhawatiran berlebih, takut kehilangan, insomnia karena asmara."],
+  10: ["Ten of Swords", "Akhir hubungan yang sangat menyakitkan, titik terendah."],
+  11: ["Page of Swords", "Mata-matai medsos mantan/gebetan, komunikasi yang kritis."],
+  12: ["Knight of Swords", "Konfrontasi dalam hubungan, bicara tanpa saring."],
+  13: ["Queen of Swords", "Mandiri, menetapkan batasan yang tegas dalam cinta."],
+  14: ["King of Swords", "Cinta yang berdasarkan logika dan kecocokan intelektual."]
+},
+pentacles: {
+  1: ["Ace of Pentacles", "Hubungan yang stabil, membangun masa depan materi bersama."],
+  2: ["Two of Pentacles", "Menyeimbangkan waktu antara pacar dan pekerjaan."],
+  3: ["Three of Pentacles", "Membangun hubungan secara bertahap, belajar memahami pasangan."],
+  4: ["Four of Pentacles", "Posesif, rasa ingin memiliki yang terlalu kuat, tidak mau lepas."],
+  5: ["Five of Pentacles", "Hubungan yang diuji kesulitan ekonomi, merasa tidak didukung."],
+  6: ["Six of Pentacles", "Memberi perhatian yang adil, kemurahan hati dalam hubungan."],
+  7: ["Seven of Pentacles", "Menilai apakah hubungan ini layak dilanjutkan ke depan."],
+  8: ["Eight of Pentacles", "Berusaha keras memperbaiki kualitas hubungan setiap hari."],
+  9: ["Nine of Pentacles", "Single yang bahagia dan mapan, kemandirian dalam asmara."],
+  10: ["Ten of Pentacles", "Cinta yang mapan secara finansial, dukungan keluarga besar."],
+  11: ["Page of Pentacles", "Langkah kecil yang serius, menunjukkan komitmen lewat tindakan."],
+  12: ["Knight of Pentacles", "Cinta yang setia dan dapat diandalkan, namun mungkin monoton."],
+  13: ["Queen of Pentacles", "Pasangan yang praktis, suportif secara mental dan materi."],
+  14: ["King of Pentacles", "Penyedia yang baik, hubungan yang aman dan makmur."]
+}
+  },
+  karir:{
+    arcana: {
+  1: ["The Fool", "Pekerjaan baru, pindah haluan karir, mengambil risiko bisnis."],
+  2: ["The Magician", "Skill mumpuni, mampu menjual ide, eksekusi proyek brilian."],
+  3: ["The High Priestess", "Strategi rahasia, mengikuti insting bisnis, mengamati situasi."],
+  4: ["The Empress", "Bisnis yang berkembang, kreativitas tinggi, produktivitas melimpah."],
+  5: ["The Emperor", "Kepemimpinan, posisi manajerial, membangun sistem/struktur."],
+  6: ["The Hierophant", "Bekerja di institusi besar, mengikuti mentor, budaya kantor."],
+  7: ["The Lovers", "Kemitraan bisnis, memilih di antara dua tawaran pekerjaan."],
+  8: ["The Chariot", "Ambisi tinggi, kontrol penuh atas proyek, sukses lewat kerja keras."],
+  9: ["Strength", "Ketekunan, menghadapi klien sulit dengan tenang, disiplin diri."],
+  10: ["The Hermit", "Menganalisis langkah karir, butuh waktu untuk riset mendalam."],
+  11: ["Wheel of Fortune", "Perubahan jabatan, peluang emas tak terduga, perputaran nasib."],
+  12: ["Justice", "Kontrak kerja, negosiasi legal, mendapatkan apa yang layak didapat."],
+  13: ["The Hanged Man", "Karir yang stagnan sementara, mengorbankan waktu demi visi besar."],
+  14: ["Death", "Resign, akhir dari proyek lama, transisi ke bidang baru."],
+  15: ["Temperance", "Keseimbangan kerja-hidup, kolaborasi yang harmonis."],
+  16: ["The Devil", "Terikat kontrak yang menjerat, ambisi buta, lingkungan kerja toksik."],
+  17: ["The Tower", "PHK mendadak, kehancuran bisnis, guncangan di manajemen."],
+  18: ["The Star", "Inspirasi karir, pekerjaan impian mulai terlihat, harapan baru."],
+  19: ["The Moon", "Ketidakjelasan jobdesk, ada politik kantor, kebingungan arah."],
+  20: ["The Sun", "Kesuksesan besar, pencapaian target, pengakuan publik."],
+  21: ["Judgement", "Review kinerja, menemukan panggilan hidup, keputusan besar karir."],
+  22: ["The World", "Penyelesaian kontrak, mencapai puncak karir, ekspansi global."]
+},
+wands: {
+  1: ["Ace of Wands", "Proyek baru yang semangat, energi tinggi untuk memulai."],
+  2: ["Two of Wands", "Merencanakan ekspansi, mencari peluang di luar kantor saat ini."],
+  3: ["Three of Wands", "Melihat hasil kerja mulai berkembang, pengiriman/logistik."],
+  4: ["Four of Wands", "Merayakan kesuksesan tim, stabilitas di tempat kerja."],
+  5: ["Five of Wands", "Persaingan antar rekan kerja, konflik kepentingan, brainstorming sengit."],
+  6: ["Six of Wands", "Promosi jabatan, menang tender, menjadi karyawan teladan."],
+  7: ["Seven of Wands", "Menghadapi beban kerja tinggi, mempertahankan ide dari kritik."],
+  8: ["Eight of Wands", "Email/chat kerja yang bertubi-tubi, perjalanan dinas, progres cepat."],
+  9: ["Nine of Wands", "Hampir burnout, bertahan di tengah tekanan deadline."],
+  10: ["Ten of Wands", "Overwork, terlalu banyak mengambil tanggung jawab, kelelahan."],
+  11: ["Page of Wands", "Karyawan baru, belajar skill teknis baru, pesan antusias."],
+  12: ["Knight of Wands", "Pindah kerja mendadak, mengejar target dengan agresif."],
+  13: ["Queen of Wands", "Public relation yang hebat, menginspirasi rekan kerja."],
+  14: ["King of Wands", "Entrepreneur sejati, pemimpin yang berani mengambil risiko."]
+},
+cups: {
+  1: ["Ace of Cups", "Pekerjaan yang sesuai passion, merasa puas secara emosional."],
+  2: ["Two of Cups", "Kerja sama tim yang solid, hubungan baik dengan klien."],
+  3: ["Three of Cups", "Networking, merayakan gol tim, suasana kantor yang asyik."],
+  4: ["Four of Cups", "Demotivasi, merasa bosan dengan rutinitas, menolak tawaran."],
+  5: ["Five of Cups", "Kekecewaan atas kegagalan proyek, menyesali kesalahan kerja."],
+  6: ["Six of Cups", "Mendapat bantuan dari rekan lama, kembali ke perusahaan lama."],
+  7: ["Seven of Cups", "Terlalu banyak rencana tapi minim eksekusi, bingung pilihan."],
+  8: ["Eight of Cups", "Meninggalkan karir demi mencari makna yang lebih dalam."],
+  9: ["Nine of Cups", "Posisi nyaman, mendapatkan fasilitas yang diinginkan."],
+  10: ["Ten of Cups", "Tim kerja yang sudah seperti keluarga, keharmonisan kantor."],
+  11: ["Page of Cups", "Kreativitas muda, pesan berisi apresiasi atau ide unik."],
+  12: ["Knight of Cups", "Mendapatkan pekerjaan lewat jalur diplomasi/lobi."],
+  13: ["Queen of Cups", "Rekan kerja yang suportif, bekerja dengan empati."],
+  14: ["King of Cups", "Pemimpin yang bijak, mampu mengelola stres tim dengan baik."]
+},
+swords: {
+  1: ["Ace of Swords", "Keputusan mutlak, ide brilian yang memecahkan masalah."],
+  2: ["Two of Swords", "Dilema karir, menunda keputusan karena kurang data."],
+  3: ["Three of Swords", "Pemotongan gaji, kritik tajam, konflik internal."],
+  4: ["Four of Swords", "Cuti medis, butuh istirahat dari layar/pekerjaan."],
+  5: ["Five of Swords", "Politik kantor yang licik, menang tapi merusak reputasi."],
+  6: ["Six of Swords", "Pindah divisi, mencari lingkungan kerja yang lebih tenang."],
+  7: ["Seven of Swords", "Waspada pencurian ide, strategi rahasia, *shortcut* yang berisiko."],
+  8: ["Eight of Swords", "Merasa tidak punya pilihan, terjebak dalam birokrasi."],
+  9: ["Nine of Swords", "Stres pekerjaan, takut melakukan kesalahan, cemas akan performa."],
+  10: ["Ten of Swords", "Proyek gagal total, pengunduran diri paksa, akhir karir."],
+  11: ["Page of Swords", "Riset pasar, mengumpulkan data, kritis terhadap laporan."],
+  12: ["Knight of Swords", "Bekerja sangat cepat, analisis tajam, bicara apa adanya."],
+  13: ["Queen of Swords", "Atasan yang tegas, pemikir logis, komunikasi profesional."],
+  14: ["King of Swords", "Konsultan, ahli strategi, pengambilan keputusan berbasis data."]
+},
+pentacles: {
+  1: ["Ace of Pentacles", "Kenaikan gaji, bonus, peluang investasi/bisnis baru."],
+  2: ["Two of Pentacles", "Kerja sampingan (side hustle), mengelola arus kas."],
+  3: ["Three of Pentacles", "Membangun portofolio, kolaborasi profesional, belajar skill."],
+  4: ["Four of Pentacles", "Menjaga aset, takut kehilangan posisi, sikap konservatif."],
+  5: ["Five of Pentacles", "Krisis finansial kantor, pengangguran sementara."],
+  6: ["Six of Pentacles", "Mendapat investor, pembagian bonus yang adil."],
+  7: ["Seven of Pentacles", "Menunggu hasil investasi, evaluasi keuntungan jangka panjang."],
+  8: ["Eight of Pentacles", "Bekerja sangat rajin, fokus pada kualitas, spesialisasi skill."],
+  9: ["Nine of Pentacles", "Kemandirian finansial, sukses menjadi freelancer/bos sendiri."],
+  10: ["Ten of Pentacles", "Perusahaan keluarga, pensiun makmur, stabilitas korporat."],
+  11: ["Page of Pentacles", "Magang, belajar manajemen keuangan, peluang cuan kecil."],
+  12: ["Knight of Pentacles", "Bekerja rutin, sangat andal, fokus pada detail teknis."],
+  13: ["Queen of Pentacles", "Manajer operasional yang handal, mengelola sumber daya."],
+  14: ["King of Pentacles", "Direktur sukses, penguasaan pasar, kemakmuran bisnis."]
+}
+  },
+  keuangan:{
+    arcana: {
+  1: ["The Fool", "Keuangan yang tidak menentu, pengeluaran impulsif, investasi spekulatif."],
+  2: ["The Magician", "Kemampuan menghasilkan uang dari berbagai sumber, peluang cuan."],
+  3: ["The High Priestess", "Rahasia keuangan, mengikuti firasat dalam investasi, tabungan tersembunyi."],
+  4: ["The Empress", "Kelimpahan, keuangan yang tumbuh subur, kenyamanan materi."],
+  5: ["The Emperor", "Manajemen keuangan yang ketat, anggaran yang terstruktur, penguasaan aset."],
+  6: ["The Hierophant", "Saran keuangan dari ahli, investasi konvensional (emas/properti), zakat."],
+  7: ["The Lovers", "Keputusan besar soal pembelian, pilihan antara belanja atau menabung."],
+  8: ["The Chariot", "Kontrol atas pengeluaran, kerja keras yang membuahkan hasil finansial."],
+  9: ["Strength", "Kontrol diri dari keinginan belanja, disiplin mengelola uang."],
+  10: ["The Hermit", "Sederhana, berhemat, mengevaluasi kembali tujuan finansial."],
+  11: ["Wheel of Fortune", "Perubahan rezeki, keberuntungan mendadak, atau siklus uang berganti."],
+  12: ["Justice", "Keseimbangan neraca, membayar hutang, urusan pajak/legalitas uang."],
+  13: ["The Hanged Man", "Uang 'nyangkut', penundaan keuntungan, pengorbanan finansial."],
+  14: ["Death", "Perubahan total sistem keuangan, memotong sumber pengeluaran lama."],
+  15: ["Temperance", "Moderasi keuangan, belanja secukupnya, aliran uang yang stabil."],
+  16: ["The Devil", "Keserakahan, terjebak hutang konsumtif, kecanduan belanja."],
+  17: ["The Tower", "Kerugian mendadak, kebangkrutan, pengeluaran darurat yang besar."],
+  18: ["The Star", "Pemulihan ekonomi, harapan finansial, tenang menghadapi masalah uang."],
+  19: ["The Moon", "Ketidakpastian finansial, risiko penipuan, pengeluaran tak terlihat."],
+  20: ["The Sun", "Kejayaan finansial, investasi menguntungkan, dompet tebal."],
+  21: ["Judgement", "Keputusan akhir soal aset, menyadari pola buruk dalam mengatur uang."],
+  22: ["The World", "Kebebasan finansial, tujuan tabungan tercapai, kelimpahan total."]
+},
+wands: {
+  1: ["Ace of Wands", "Peluang baru untuk cari cuan, semangat memulai bisnis."],
+  2: ["Two of Wands", "Perencanaan investasi jangka panjang, membagi modal."],
+  3: ["Three of Wands", "Menunggu hasil ekspansi, uang mulai datang dari jauh."],
+  4: ["Four of Wands", "Keamanan finansial keluarga, hasil dari properti."],
+  5: ["Five of Wands", "Rebutan harta, kompetisi harga, konflik soal uang."],
+  6: ["Six of Wands", "Keberhasilan finansial yang diakui, bonus atas prestasi."],
+  7: ["Seven of Wands", "Mempertahankan aset dari ancaman, proteksi asuransi."],
+  8: ["Eight of Wands", "Aliran uang cepat (masuk/keluar), transferan tiba tiba."],
+  9: ["Nine of Wands", "Sikap waspada pada pengeluaran, menjaga sisa tabungan."],
+  10: ["Ten of Wands", "Beban hutang, tanggung jawab finansial yang berat."],
+  11: ["Page of Wands", "Kabar tentang peluang uang kecil, ide bisnis kreatif."],
+  12: ["Knight of Wands", "Beresiko secara finansial, belanja cepat tanpa pikir panjang."],
+  13: ["Queen of Wands", "Mandiri secara finansial, mampu mengelola uang dengan berani."],
+  14: ["King of Wands", "Visi bisnis yang menghasilkan, kekuasaan melalui modal."]
+},
+cups: {
+  1: ["Ace of Cups", "Kepuasan hati dengan kondisi uang, hadiah yang tulus."],
+  2: ["Two of Cups", "Kesepakatan keuangan yang saling menguntungkan."],
+  3: ["Three of Cups", "Uang habis untuk hura-hura/traktir teman, rezeki bersama."],
+  4: ["Four of Cups", "Tidak puas dengan pendapatan, mengabaikan peluang cuan."],
+  5: ["Five of Cups", "Menyesali kerugian investasi, fokus pada uang yang hilang."],
+  6: ["Six of Cups", "Warisan kecil, bantuan dari masa lalu, uang jajan."],
+  7: ["Seven of Cups", "Banyak rencana kaya tapi khayalan, boros karena keinginan."],
+  8: ["Eight of Cups", "Meninggalkan kenyamanan materi demi ketenangan pikiran."],
+  9: ["Nine of Cups", "Wishes come true secara finansial, hidup mewah."],
+  10: ["Ten of Cups", "Kekayaan yang dinikmati bersama keluarga, stabilitas emosi-materi."],
+  11: ["Page of Cups", "Pesan soal uang yang tak terduga, intuisi dalam belanja."],
+  12: ["Knight of Cups", "Mendapatkan uang melalui jalur seni atau diplomasi."],
+  13: ["Queen of Cups", "Menggunakan uang untuk kebaikan, dermawan namun tetap aman."],
+  14: ["King of Cups", "Bijak mengelola emosi agar tidak belanja impulsif."]
+},
+swords: {
+  1: ["Ace of Swords", "Keputusan finansial yang tajam, memutus siklus boros."],
+  2: ["Two of Swords", "Bimbang memilih investasi, menutup mata pada masalah hutang."],
+  3: ["Three of Swords", "Kerugian yang menyakitkan, perpisahan aset, konflik waris."],
+  4: ["Four of Swords", "Istirahat dari aktivitas ekonomi, membekukan pengeluaran."],
+  5: ["Five of Swords", "Menang dalam negosiasi tapi kehilangan hubungan, cara uang yang kotor."],
+  6: ["Six of Swords", "Meninggalkan masa sulit finansial menuju pemulihan."],
+  7: ["Seven of Swords", "Kecurangan uang, penggelapan, perlu waspada pencurian."],
+  8: ["Eight of Swords", "Merasa terjepit hutang, buntu secara finansial."],
+  9: ["Nine of Swords", "Stres karena tagihan, mimpi buruk soal kebangkrutan."],
+  10: ["Ten of Swords", "Kehancuran finansial total, titik nol sebelum bangkit."],
+  11: ["Page of Swords", "Mempelajari data keuangan, kritis terhadap laporan bank."],
+  12: ["Knight of Swords", "Tindakan drastis soal uang, memburu keuntungan cepat."],
+  13: ["Queen of Swords", "Sangat logis soal uang, tidak pakai perasaan saat menagih."],
+  14: ["King of Swords", "Ahli keuangan, konsultan pajak, keputusan modal yang dingin."]
+},
+pentacles: {
+  1: ["Ace of Pentacles", "Benih kekayaan, sumber pendapatan baru, keberuntungan materi."],
+  2: ["Two of Pentacles", "Gali lubang tutup lubang, menyeimbangkan cek dan tabungan."],
+  3: ["Three of Pentacles", "Membangun kekayaan perlahan, gaji dari keahlian teknis."],
+  4: ["Four of Pentacles", "Kikir, sangat hemat, memegang erat aset yang ada."],
+  5: ["Five of Pentacles", "Kemiskinan, kesulitan bayar tagihan, merasa kekurangan."],
+  6: ["Six of Pentacles", "Memberi sedekah, menerima bantuan/pinjaman, cash flow lancar."],
+  7: ["Seven of Pentacles", "Menunggu hasil panen investasi, evaluasi tabungan."],
+  8: ["Eight of Pentacles", "Uang hasil kerja keras, lembur yang dibayar setimpal."],
+  9: ["Nine of Pentacles", "Kemakmuran, mampu membeli barang mewah, gaya hidup elit."],
+  10: ["Ten of Pentacles", "Kekayaan turun-temurun, aset melimpah, pensiun tenang."],
+  11: ["Page of Pentacles", "Belajar investasi, menabung uang koin, rencana keuangan baru."],
+  12: ["Knight of Pentacles", "Sangat konservatif, menyimpan uang di tempat aman, stabil."],
+  13: ["Queen of Pentacles", "Manajer uang yang hebat, memastikan dapur tetap ngebul."],
+  14: ["King of Pentacles", "Raja uang, memiliki banyak aset, sukses finansial puncak."]
+}
+  }
 };
 
-let picked = [];
+/* =====================
+   STATE & LOGIC
+===================== */
 
-function buildSlots() {
-    const s = document.getElementById('slots');
-    s.innerHTML = '';
-    for (let i = 0; i < 3; i++) {
-        const d = document.createElement('div');
-        d.className = 'tarot-slot flex-fill text-center d-flex flex-column align-items-center justify-content-center';
-        d.innerHTML = '<span class="text-secondary">Slot ' + (i + 1) + '</span>';
-        s.appendChild(d);
+let picked=[];
+
+function buildSlots(){
+  const s=document.getElementById('slots');
+  s.innerHTML='';
+  for(let i=0;i<3;i++){
+    const d=document.createElement('div');
+    d.className='tarot-slot flex-fill text-center';
+    s.appendChild(d);
+  }
+}
+
+function buildDeck(){
+  const d=document.getElementById('deck');
+  d.innerHTML='';
+  const cards=[];
+
+  ['arcana','wands','cups','swords','pentacles'].forEach(t=>{
+    const max=t==='arcana'?22:14;
+    for(let i=1;i<=max;i++){
+      cards.push({
+        type:t,
+        num:i,
+        src:`images/${t}/${t}_${String(i).padStart(2,'0')}.webp`
+      });
     }
+  });
+
+  cards.sort(()=>Math.random()-0.5);
+
+  cards.forEach((c,idx)=>{
+    const col=document.createElement('div');
+    col.className='col-3 col-md-2 mb-2';
+    const b=document.createElement('button');
+    b.className='btn btn-primary w-100';
+    b.textContent=idx+1;
+    b.onclick=()=>{
+      b.disabled=true;
+      b.classList.replace('btn-primary','btn-dark');
+      pick(c);
+    };
+    col.appendChild(b);
+    d.appendChild(col);
+  });
 }
 
-function buildDeck() {
-    const d = document.getElementById('deck');
-    d.innerHTML = '';
-    const cards = [];
-    ['arcana', 'wands', 'cups', 'swords', 'pentackles'].forEach(t => {
-        const max = t === 'arcana' ? 22 : 14;
-        for (let i = 1; i <= max; i++) {
-            cards.push({ 
-                type: t, 
-                num: i, 
-                // Mengubah ekstensi ke .jpeg agar sesuai dengan aset fisik Anda
-                src: `images/${t}/${t}_${String(i).padStart(2, '0')}.jpeg` 
-            });
-        }
+function pick(card){
+  if(picked.length>=3) return;
+  picked.push(card);
+  updatePickControls();
+  if(picked.length===3) reveal();
+}
+
+function updatePickControls(){
+  const buttons = document.querySelectorAll('#deck button');
+  const disable = picked.length>=3;
+  buttons.forEach(btn=> btn.disabled = disable || btn.disabled);
+  const deck = document.getElementById('deck');
+  if(disable) deck.classList.add('opacity-50'); else deck.classList.remove('opacity-50');
+}
+
+function getCategory(){
+  return document.querySelector('.category-btn.active').dataset.category;
+}
+
+function initCategoryButtons(){
+  document.querySelectorAll('.category-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.category-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      reveal();
     });
-
-    cards.sort(() => Math.random() - 0.5);
-
-    cards.forEach((c, index) => {
-        const col = document.createElement('div');
-        col.className = 'col-3 col-md-1 mb-2';
-        const b = document.createElement('button');
-        b.className = 'btn btn-outline-primary w-100 btn-sm btn-card';
-        b.textContent = index + 1;
-        b.onclick = () => { 
-            if (picked.length < 3) {
-                b.disabled = true; 
-                b.classList.replace('btn-outline-primary', 'btn-dark');
-                pick(c); 
-            }
-        }
-        col.appendChild(b);
-        d.appendChild(col);
-    });
+  });
 }
 
-function pick(card) {
-    if (picked.length >= 3) return;
-    picked.push(card);
-    if (picked.length === 3) {
-        disableAllButtons();
-        reveal();
-    }
+function reveal(){
+  const slots=document.querySelectorAll('.tarot-slot');
+  const show=document.getElementById('toggleDesc').checked;
+  const cat=getCategory();
+
+  picked.forEach((c,i)=>{
+    const m =
+      MEANINGS[cat]?.[c.type]?.[c.num] ||
+      BASE_MEANINGS?.[c.type]?.[c.num] ||
+      ['Unknown','Makna belum tersedia'];
+
+    slots[i].innerHTML=
+      `<img src="${c.src}">
+       <h6 class="mt-2">${m[0]}</h6>
+       ${show?`<p class="small">${m[1]}</p>`:''}`;
+  });
 }
 
-function disableAllButtons() {
-    const buttons = document.querySelectorAll('#deck button');
-    buttons.forEach(btn => {
-        btn.disabled = true;
-        if (!btn.classList.contains('btn-dark')) {
-            btn.style.opacity = '0.4';
-        }
-    });
-}
-
-function reveal() {
-    const slots = document.querySelectorAll('.tarot-slot');
-    picked.forEach((c, i) => {
-        const m = MEANINGS[c.type][c.num];
-        slots[i].style.opacity = '0';
-        setTimeout(() => {
-            slots[i].innerHTML = `
-                <img src="${c.src}" onerror="this.src='https://via.placeholder.com/360x640.jpeg?text=${m[0].replace(/ /g,'+')}'">
-                <h6 class="mt-1 text-warning mb-1">${m[0]}</h6>
-                <p class="small text-light m-0" style="font-size: 0.75rem;">${m[1]}</p>
-            `;
-            slots[i].style.opacity = '1';
-        }, i * 300);
-    });
-}
-
-window.onload = () => {
-    buildSlots();
-    buildDeck();
-};
+buildSlots();
+buildDeck();
+initCategoryButtons();
 </script>
 </body>
 </html>
