@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tarot Pick 3</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #0b0b0b;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .tarot-slot {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 15px;
+            min-height: 250px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .tarot-slot img {
+            width: 100%;
+            /* Mengatur rasio 9:16 agar tidak gepeng */
+            aspect-ratio: 9 / 16; 
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            background: #222; /* Placeholder warna sebelum gambar dimuat */
+        }
+        .deck-container {
+            background: #111;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #222;
+        }
+        .btn-card {
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .btn-card:hover:not(:disabled) {
+            transform: translateY(-3px);
+        }
+        @media (max-width: 768px) {
+            #slots { flex-direction: column; }
+            .tarot-slot { margin-bottom: 15px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container py-4">
+    <h2 class="text-center mb-4 text-warning">Tarot Pick 3</h2>
+
+    <div class="mb-4 text-center">
+        <div class="btn-group" role="group">
+            <input type="radio" class="btn-check" name="cat" id="cat1" checked>
+            <label class="btn btn-outline-warning" for="cat1">Harian</label>
+            
+            <input type="radio" class="btn-check" name="cat" id="cat2">
+            <label class="btn btn-outline-warning" for="cat2">Percintaan</label>
+            
+            <input type="radio" class="btn-check" name="cat" id="cat3">
+            <label class="btn btn-outline-warning" for="cat3">Karir</label>
+            
+            <input type="radio" class="btn-check" name="cat" id="cat4">
+            <label class="btn btn-outline-warning" for="cat4">Keuangan</label>
+        </div>
+    </div>
+
+    <div class="d-flex gap-3 mb-5" id="slots"></div>
+
+    <div class="deck-container">
+        <h5 class="text-center mb-3 text-secondary">Pilih 3 Angka Keberuntungan Anda</h5>
+        <div class="row g-2" id="deck"></div>
+        <div class="text-center mt-4">
+            <button class="btn btn-danger btn-sm" onclick="location.reload()">Reset Permainan</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const MEANINGS = {
+    arcana: {
+        1: ["The Fool", "Awal baru, kepolosan, keberanian mengambil risiko."],
+        2: ["The Magician", "Manifestasi, kekuatan kehendak, keahlian."],
+        3: ["The High Priestess", "Intuisi, misteri, suara hati."],
+        4: ["The Empress", "Kesuburan, alam, kelimpahan, kasih ibu."],
+        5: ["The Emperor", "Struktur, otoritas, perlindungan, logika."],
+        6: ["The Hierophant", "Tradisi, spiritualitas formal, institusi."],
+        7: ["The Lovers", "Pilihan, harmoni, hubungan."],
+        8: ["The Chariot", "Tekad, kemenangan, kendali diri."],
+        9: ["Strength", "Keberanian batin, kesabaran, kelembutan."],
+        10: ["The Hermit", "Introspeksi, mencari jawaban ke dalam diri."],
+        11: ["Wheel of Fortune", "Perubahan nasib, siklus hidup, keberuntungan."],
+        12: ["Justice", "Keadilan, kebenaran."],
+        13: ["The Hanged Man", "Sudut pandang baru, jeda."],
+        14: ["Death", "Transformasi, akhir menuju awal."],
+        15: ["Temperance", "Keseimbangan, moderasi."],
+        16: ["The Devil", "Keterikatan, godaan."],
+        17: ["The Tower", "Perubahan mendadak."],
+        18: ["The Star", "Harapan, penyembuhan."],
+        19: ["The Moon", "Ilusi, ketidakpastian."],
+        20: ["The Sun", "Kejelasan, kebahagiaan."],
+        21: ["Judgement", "Kebangkitan, evaluasi."],
+        22: ["The World", "Penyelesaian, pencapaian."]
+    },
+    wands: {
+        1: ["Ace of Wands", "Inspirasi, potensi baru."],
+        2: ["Two of Wands", "Perencanaan masa depan."],
+        3: ["Three of Wands", "Ekspansi, peluang."],
+        4: ["Four of Wands", "Stabilitas, perayaan."],
+        5: ["Five of Wands", "Konflik, persaingan."],
+        6: ["Six of Wands", "Kemenangan, pengakuan."],
+        7: ["Seven of Wands", "Bertahan, mempertahankan posisi."],
+        8: ["Eight of Wands", "Pergerakan cepat."],
+        9: ["Nine of Wands", "Ketahanan."],
+        10: ["Ten of Wands", "Beban berat."],
+        11: ["Page of Wands", "Eksplorasi, semangat."],
+        12: ["Knight of Wands", "Aksi berani."],
+        13: ["Queen of Wands", "Percaya diri."],
+        14: ["King of Wands", "Kepemimpinan visioner."]
+    },
+    cups: {
+        1: ["Ace of Cups", "Emosi baru."],
+        2: ["Two of Cups", "Hubungan seimbang."],
+        3: ["Three of Cups", "Persahabatan."],
+        4: ["Four of Cups", "Kejenuhan."],
+        5: ["Five of Cups", "Kehilangan."],
+        6: ["Six of Cups", "Nostalgia."],
+        7: ["Seven of Cups", "Pilihan membingungkan."],
+        8: ["Eight of Cups", "Meninggalkan yang lama."],
+        9: ["Nine of Cups", "Kepuasan."],
+        10: ["Ten of Cups", "Kebahagiaan emosional."],
+        11: ["Page of Cups", "Kepekaan."],
+        12: ["Knight of Cups", "Romantis."],
+        13: ["Queen of Cups", "Empati."],
+        14: ["King of Cups", "Kematangan emosi."]
+    },
+    swords: {
+        1: ["Ace of Swords", "Kejelasan."],
+        2: ["Two of Swords", "Kebimbangan."],
+        3: ["Three of Swords", "Patah hati."],
+        4: ["Four of Swords", "Istirahat."],
+        5: ["Five of Swords", "Konflik."],
+        6: ["Six of Swords", "Transisi."],
+        7: ["Seven of Swords", "Tipu daya."],
+        8: ["Eight of Swords", "Terjebak."],
+        9: ["Nine of Swords", "Kecemasan."],
+        10: ["Ten of Swords", "Akhir menyakitkan."],
+        11: ["Page of Swords", "Rasa ingin tahu."],
+        12: ["Knight of Swords", "Tindakan cepat."],
+        13: ["Queen of Swords", "Kejujuran."],
+        14: ["King of Swords", "Otoritas intelektual."]
+    },
+    pentackles: {
+        1: ["Ace of Pentacles", "Kesempatan materi."],
+        2: ["Two of Pentacles", "Menyeimbangkan."],
+        3: ["Three of Pentacles", "Kerja sama."],
+        4: ["Four of Pentacles", "Keterikatan."],
+        5: ["Five of Pentacles", "Kesulitan finansial."],
+        6: ["Six of Pentacles", "Memberi dan menerima."],
+        7: ["Seven of Pentacles", "Kesabaran."],
+        8: ["Eight of Pentacles", "Ketelitian."],
+        9: ["Nine of Pentacles", "Kemandirian."],
+        10: ["Ten of Pentacles", "Stabilitas jangka panjang."],
+        11: ["Page of Pentacles", "Belajar hal baru."],
+        12: ["Knight of Pentacles", "Konsistensi."],
+        13: ["Queen of Pentacles", "Keamanan."],
+        14: ["King of Pentacles", "Kesuksesan materi."]
+    }
+};
+
+let picked = [];
+
+function buildSlots() {
+    const s = document.getElementById('slots');
+    s.innerHTML = '';
+    for (let i = 0; i < 3; i++) {
+        const d = document.createElement('div');
+        d.className = 'tarot-slot flex-fill text-center d-flex flex-column align-items-center justify-content-center';
+        d.innerHTML = '<span class="text-secondary">Slot ' + (i + 1) + '</span>';
+        s.appendChild(d);
+    }
+}
+
+function buildDeck() {
+    const d = document.getElementById('deck');
+    d.innerHTML = '';
+    const cards = [];
+    ['arcana', 'wands', 'cups', 'swords', 'pentackles'].forEach(t => {
+        const max = t === 'arcana' ? 22 : 14;
+        for (let i = 1; i <= max; i++) {
+            cards.push({ 
+                type: t, 
+                num: i, 
+                // Mengubah ekstensi ke .jpeg agar sesuai dengan aset fisik Anda
+                src: `images/${t}/${t}_${String(i).padStart(2, '0')}.jpeg` 
+            });
+        }
+    });
+
+    cards.sort(() => Math.random() - 0.5);
+
+    cards.forEach((c, index) => {
+        const col = document.createElement('div');
+        col.className = 'col-3 col-md-1 mb-2';
+        const b = document.createElement('button');
+        b.className = 'btn btn-outline-primary w-100 btn-sm btn-card';
+        b.textContent = index + 1;
+        b.onclick = () => { 
+            if (picked.length < 3) {
+                b.disabled = true; 
+                b.classList.replace('btn-outline-primary', 'btn-dark');
+                pick(c); 
+            }
+        }
+        col.appendChild(b);
+        d.appendChild(col);
+    });
+}
+
+function pick(card) {
+    if (picked.length >= 3) return;
+    picked.push(card);
+    if (picked.length === 3) {
+        disableAllButtons();
+        reveal();
+    }
+}
+
+function disableAllButtons() {
+    const buttons = document.querySelectorAll('#deck button');
+    buttons.forEach(btn => {
+        btn.disabled = true;
+        if (!btn.classList.contains('btn-dark')) {
+            btn.style.opacity = '0.4';
+        }
+    });
+}
+
+function reveal() {
+    const slots = document.querySelectorAll('.tarot-slot');
+    picked.forEach((c, i) => {
+        const m = MEANINGS[c.type][c.num];
+        slots[i].style.opacity = '0';
+        setTimeout(() => {
+            slots[i].innerHTML = `
+                <img src="${c.src}" onerror="this.src='https://via.placeholder.com/360x640.jpeg?text=${m[0].replace(/ /g,'+')}'">
+                <h6 class="mt-1 text-warning mb-1">${m[0]}</h6>
+                <p class="small text-light m-0" style="font-size: 0.75rem;">${m[1]}</p>
+            `;
+            slots[i].style.opacity = '1';
+        }, i * 300);
+    });
+}
+
+window.onload = () => {
+    buildSlots();
+    buildDeck();
+};
+</script>
+</body>
+</html>
